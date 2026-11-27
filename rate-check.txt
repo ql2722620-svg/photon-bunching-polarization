@@ -1,0 +1,6 @@
+v=0.00  equal-purity base=1.0000000000  pure-reference base=0.6795704571
+v=0.10  equal-purity base=1.0945192553  pure-reference base=0.7475275028
+v=0.25  equal-purity base=1.2117937007  pure-reference base=0.8494630714
+v=0.50  equal-purity base=1.3291084248  pure-reference base=1.0193556857
+v=0.75  equal-purity base=1.3586799782  pure-reference base=1.1892483000
+v=1.00  equal-purity base=1.3591409142  pure-reference base=1.3591409142

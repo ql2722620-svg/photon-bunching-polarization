@@ -1,0 +1,15 @@
+n= 6, axis pairs=(1, 1, 1), v=  0, ratio=1 (1.00000000), P=0.0097736626, P_aligned=0.0097736626
+n=12, axis pairs=(2, 2, 2), v=  0, ratio=1 (1.00000000), P=1.6551092e-06, P_aligned=1.6551092e-06
+n=14, axis pairs=(2, 2, 3), v=  0, ratio=1 (1.00000000), P=7.8408418e-08, P_aligned=7.8408418e-08
+n= 6, axis pairs=(1, 1, 1), v=1/6, ratio=2682937/2729700 (0.98286881), P=0.0098601939, P_aligned=0.010032055
+n=12, axis pairs=(2, 2, 2), v=1/6, ratio=126311742987817/124237425595200 (1.01669640), P=1.8743309e-06, P_aligned=1.8435502e-06
+n=14, axis pairs=(2, 2, 3), v=1/6, ratio=1603174831960337/1522317852638835 (1.05311439), P=9.5441196e-08, P_aligned=9.0627569e-08
+14 photons, individually reversed axes: all 91 overlaps agree, P_plus=656070096069/1422336873671426048, P_minus=193308271173/1422336873671426048, ratio=24298892447/7159565599 (3.393905973)
+n= 6, axis pairs=(1, 1, 1), v=1/2, ratio=4153/4548 (0.91314864), P=0.01112665, P_aligned=0.012184928
+n=12, axis pairs=(2, 2, 2), v=1/2, ratio=80716641/57392704 (1.40639202), P=5.7287936e-06, P_aligned=4.0733974e-06
+n=14, axis pairs=(2, 2, 3), v=1/2, ratio=24298892447/13811592285 (1.75931145), P=4.612621e-07, P_aligned=2.6218331e-07
+n= 6, axis pairs=(1, 1, 1), v=  1, ratio=14/15 (0.93333333), P=0.01920439, P_aligned=0.020576132
+n=12, axis pairs=(2, 2, 2), v=  1, ratio=62731/28800 (2.17815972), P=6.4841003e-05, P_aligned=2.9768709e-05
+n=14, axis pairs=(2, 2, 3), v=  1, ratio=95849/33600 (2.85264881), P=9.5393503e-06, P_aligned=3.3440325e-06
+All 15 interpolation identities for the all-visibilities witness agree.
+Inclusion-exclusion independently reproduces the full degree-14 polynomial at v=0/14, 1/14, ..., 14/14.

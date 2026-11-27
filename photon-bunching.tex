@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.91in,top=0.80in,bottom=0.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,graphicx,xcolor,hyperref}
+\definecolor{inkblue}{HTML}{1F5366}
+\hypersetup{colorlinks=true,citecolor=inkblue,urlcolor=inkblue,linkcolor=inkblue,
+ pdftitle={Sharp polarization sensitivity of multimode photon bunching},
+ pdfsubject={Isospectral mixed-state inputs in passive linear optics}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus 0.4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\mathrm I}
+\newcommand{\al}{\mathrm{al}}
+\newcommand{\st}{\mathrm{dir}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\BetaP}{\mathcal B}
+\newcommand{\at}{\mathsf T}
+\DeclareMathOperator{\rank}{rank}
+\setcounter{topnumber}{3}
+\renewcommand{\textfraction}{0.10}
+\raggedbottom
+\begin{document}
+\frenchspacing
+\begin{center}
+{\LARGE\bfseries Sharp polarization sensitivity of\\[3pt] multimode photon bunching\par}
+\vspace{7pt}
+{\small Research manuscript \enspace$\cdot$\enspace 28 November 2026}
+\end{center}
+\begin{abstract}
+Consider independent single photons with the same degree of polarization \(v\).
+In the same passive interferometer we compare the probability that all photons
+enter a chosen set of outputs for individually oriented polarizations and for a
+common polarization axis. When \(nv\to c\), the optimal probability ratio tends
+to \(\sinh(c)/c\), over any number of output ports. Two ports attain the limit.
+When \(v\to0\) and \(nv\to\infty\), its logarithm is asymptotic to \(nv\).
+In particular, product inputs of vanishing trace distance can exhibit a
+diverging relative change in this rare event. We also derive the exact
+fixed-\(v\) exponential rate at fixed output rank and give a 14-photon
+interferometer whose directional advantage is strict for every \(0<v\le1\).
+\end{abstract}
+
+\section{The comparison}
+One photon enters each of \(n\) distinct inputs of a lossless,
+polarization-independent interferometer. Detectors ignore polarization.
+Write \(P(\boldsymbol\rho)\) for the probability that every photon exits within a
+specified set of ports. The input polarization state is \(\bigotimes_i\rho_i\),
+with
+\[
+ \rho_i=\tfrac12(\id+v\,s_i\!\cdot\!\boldsymbol\sigma),\qquad
+ s_i\in\Sph,\quad 0\le v\le1.
+\]
+Here \(\boldsymbol\sigma\) denotes the three Pauli matrices. Each photon has
+purity \((1+v^2)/2\). Put \(P_{\st}=P(\boldsymbol\rho)\), and let \(P_{\al}\)
+use the same spectrum at every input with a common axis \(s_0\).
+Global rotation invariance makes \(P_{\al}\) independent of \(s_0\).
+In the aligned run every pair attains its largest two-photon overlap,
+\(\tr(\rho_i\rho_j)=(1+v^2 s_i\cdot s_j)/2\le(1+v^2)/2\).
+Write \(P_0\) for the probability at \(v=0\), and \(P_{\rm pure}\) for the
+probability with identical pure polarizations.
+
+For a chosen set of outputs let \(w_i\) be the projected \(i\)-th spatial input
+column. Its effective output rank is \(\dim\operatorname{span}\{w_i\}\).
+Let \(\BetaP_{n,r}(v)\) be the supremum of \(P_{\st}/P_{\al}\) over these
+circuits of rank at most \(r\) and over all \(s_i\), with nonzero denominators.
+Let \(\BetaP_n(v)\) allow arbitrary rank.
+
+\begin{theorem}[Weak polarization]\label{th:critical}
+For \(nv_n\to c\in[0,\infty)\),
+\[
+ \lim_{n\to\infty}\BetaP_n(v_n)=
+ \lim_{n\to\infty}\BetaP_{n,2}(v_n)=\frac{\sinh c}{c},
+ \qquad \left.\frac{\sinh c}{c}\right|_{c=0}=1 .
+\]
+For \(v_n\to0\) and \(nv_n\to\infty\), both
+\(\log\BetaP_n(v_n)/(nv_n)\) and \(\log\BetaP_{n,2}(v_n)/(nv_n)\)
+tend to \(1\). At rank one, \(\BetaP_{n,1}(v)=1\) for all \(n,v\).
+\end{theorem}
+
+\noindent
+For example, \(v_n=n^{-3/4}\) permits a ratio
+\(\exp((1+o(1))n^{1/4})\) between inputs whose global trace distance
+tends to zero. Section~\ref{sec:achieve} quantifies their absolute event
+probabilities.
+
+Multiport probabilities with mixed input states are part of the standard
+partial-distinguishability theory \cite{shch}. Seron, Novo and Cerf
+\cite{seron} constructed an anomaly with seven pure-state photons.
+Pioge and collaborators considered perturbations of identical pure
+polarizations \cite{pioge} and the roles of internal and spatial degrees of
+freedom \cite{unified}. A recent unrefereed manuscript \cite{rate} reports
+\(e/2\) as the optimal per-photon base for two ports with pure qubit inputs
+and gives pure-state examples with six polarization settings.
+Here the variable \(v\to0\) approaches the maximally mixed state. The two runs
+have exactly the same single-photon spectra, including the reference run.
+
+\section{A rank-independent finite-photon bound}\label{sec:bound}
+Let \(P_{\sym}^{(n)}\) be the orthogonal projection onto
+\(\operatorname{Sym}^n(\C^D)\) with \(D=2r\), and
+\(D_n=\binom{n+D-1}{D-1}\). Set \(A_i=w_iw_i^*\otimes\rho_i\).
+For Haar probability measure on the unit sphere of \(\C^D\),
+\begin{equation}
+ \frac{P(\boldsymbol\rho)}{n!}
+ =\tr\!\left(P_{\sym}^{(n)}\bigotimes_i A_i\right)
+ =D_n\int\prod_i\langle\Psi,A_i\Psi\rangle\dd\Psi .
+ \label{eq:integral}
+\end{equation}
+For pure tags \(\phi_i\), the projected output vector is
+\(\sqrt{n!}\,P_{\sym}^{(n)}\bigotimes_i(w_i\otimes\phi_i)\).
+Its normalization before projection follows from orthogonality of the
+distinct spatial inputs. Taking its squared norm gives the first equality.
+Spectral decomposition and
+multilinearity give the mixed formula. The Haar moment in
+\eqref{eq:integral} follows by unitary invariance on the irreducible
+symmetric tensor space and by taking the trace. In particular, if
+\(M(\boldsymbol\rho)=\max_\Psi\prod_i\langle\Psi,A_i\Psi\rangle\), then
+\begin{equation}
+ M(\boldsymbol\rho)\ \le\ P(\boldsymbol\rho)/n!\ \le\ D_nM(\boldsymbol\rho).
+ \label{eq:sandwich}
+\end{equation}
+The lower bound uses
+\(P_{\sym}^{(n)}\succeq(|\Psi\rangle\langle\Psi|)^{\otimes n}\).
+
+Remove zero-probability circuits. At each \(\Psi\), contract its spatial
+leg with \(w_i^*\) and normalize the resulting qubit. Write \(y_i(\Psi)\)
+for its Bloch vector. The zero contractions form a Haar-null set.
+Weight Haar measure by the integrand at \(v=0\), normalized to a
+probability measure \(\nu_n\). It is invariant under a common rotation of
+all the internal qubits. Hence
+\begin{equation}
+ \frac{P_{\st}}{P_0}
+ =\E_{\nu_n}\E_{R}\prod_{i=1}^n(1+v\,s_i\cdot R y_i),
+ \qquad R\ \text{Haar on }SO(3).
+ \label{eq:twirl}
+\end{equation}
+
+\begin{lemma}\label{lem:bound}
+Let \(\ell(v)=\tfrac12\int_{-1}^1\log(1+vu)\dd u\) and
+\(H_n(v)=\tfrac12\int_{-1}^1(1+vu)^n\dd u\).
+Then \(e^{n\ell(v)}\le P_{\st}/P_0\le H_n(v)\) for every geometry and every
+choice of the axes. In particular,
+\(\BetaP_n(v)\le H_n(v)e^{-n\ell(v)}\).
+\end{lemma}
+\begin{proof}
+For each fixed \(i,\Psi\), \(s_i\cdot R y_i\) is uniform on \([-1,1]\).
+Hölder's inequality with all exponents equal to \(n\) gives the upper bound in
+the inner integral of \eqref{eq:twirl}. Taking the mean of the logarithm
+of the product and applying Jensen gives the lower bound. Both apply to the
+common-axis reference.
+At \(v=1\) the logarithmic endpoint singularity is integrable.
+\end{proof}
+
+If \(nv\to c<\infty\), then \(n\ell(v)=O(nv^2)=o(1)\) and
+\(H_n(v)\to\frac12\int_{-1}^1 e^{cu}\dd u=\sinh(c)/c\).
+If \(v\to0\) and \(nv\to\infty\), then
+\(\log H_n(v)\le n\log(1+v)\), which gives the upper logarithmic rate in
+Theorem~\ref{th:critical}. At rank one all the conditional vectors \(y_i\)
+coincide, up to physically immaterial phases on the qubits. The aligned
+reference attains the Hölder bound \(H_n(v)\) exactly.
+
+\section{Two ports attain the bounds}\label{sec:achieve}
+Take normalized spinors \(x_i\in\C^2\) with Bloch vectors on the six
+directions \(\pm e_x,\pm e_y,\pm e_z\). Prepare the nominal input tag
+\(\bar x_i\), complex conjugation being in the output basis. Put \(m_j\) pairs
+on axis \(j\). For even \(n\), with \(n=2\sum_j m_j\), the two-row matrix
+of columns \(w_i=\sqrt{2/n}\,x_i\) has orthonormal rows. It extends to an
+\(n\times n\) unitary. For odd \(n\) append one \(+z\) column and use a
+common contraction factor. In general any finite collection \(x_i\) can be
+realized after common scaling. Given the contraction \(K\) of scaled
+columns, append vacuum columns \((\id-KK^*)^{1/2}\) and complete the rows to a
+unitary. Column scale factors cancel in all ratios here.
+
+Represent a unit vector \(\Psi\in\C^2\otimes\C^2\) by its coefficient matrix
+\(T\), with \(\|T\|_F=1\), and set
+\(X=TT^*=(\id+p\cdot\boldsymbol\sigma)/2\).
+Under \(\nu_n\) the weight relative to Haar, apart from a constant, is
+\begin{equation}
+ W_n(p)=\prod_{j=x,y,z}(1-p_j^2)^{m_j}.
+ \label{eq:weight}
+\end{equation}
+An unpaired \(+z\) multiplies this by \(1+p_z\).
+For each fixed \(\delta>0\), writing \(m_*=\min_j m_j\), we have
+\begin{equation}
+ \nu_n(|p|>\delta)\le C n^3 e^{-m_*\delta^2} .
+ \label{eq:concentrate}
+\end{equation}
+Indeed the weight on this set is at most \(2e^{-m_*\delta^2}\).
+Within distance \(O(n^{-1/2})\), modulo phase, of
+\(\Omega=(|00\rangle+|11\rangle)/\sqrt2\), one has
+\(|p|=O(n^{-1/2})\), so \(W_n\) is bounded below by a positive constant
+there. The neighborhood has Haar mass at least \(c_0n^{-3}\) because
+\(|\langle\Omega,\Psi\rangle|^2\) has density \(3(1-u)^2\) on \([0,1]\),
+as follows by normalizing four independent standard complex Gaussians.
+
+In the polar decomposition \(T=\sqrt X\,U\), \(U\) is Haar conditional on
+\(X\), by right unitary invariance, also under the weighted law.
+The normalized conditional qubits are proportional to
+\(U^\at\overline{\sqrt X\, x_i}\).
+At \(p=0\) these are exactly the nominal qubits \(\bar x_i\) after a
+common Haar rotation \(R\). For \(|p|\le\delta<1/2\) their Bloch vectors
+differ from the corresponding \(R s_i\) by \(O(\delta)\), uniformly in \(i,U\).
+This follows from the two eigenvalues \((1\pm|p|)/2\) of \(X\) and the positive
+lower bound on the conditional norms.
+
+\paragraph{Critical scale.}
+Take \(m_x=m_y=\lfloor\sqrt n\rfloor\) for sufficiently large \(n\), and
+fill the other pairs with \(z\) directions. By \eqref{eq:concentrate},
+\(p\to0\) in probability. For the nominal directions, the average of
+\(s_i\cdot y_i\) therefore converges, up to an error tending to zero in
+probability, to \(e_z\cdot R e_z\). The two signs on the \(z\) axis give the
+same contribution. For the reference directions, the average of
+\(s_0\cdot y_i\) tends to zero because opposite vectors cancel.
+For \(|h_i|\le1\),
+\(\sum_i\log(1+v h_i)=v\sum_i h_i+O(nv^2)\), uniformly as \(v\to0\).
+Since \(nv\) is bounded, bounded convergence in the weighted integrals
+gives \(P_{\st}/P_0\to\sinh(c)/c\) and \(P_{\al}/P_0\to1\).
+The transverse pairs pin \(p\) near zero while taking a vanishing fraction of
+the photons.
+
+\paragraph{Diverging \(nv\).}
+Use nearly equal numbers of pairs on the three axes, so
+\(m_j=n/6+O(1)\). For each fixed \(0<\delta<1/2\), rotations of angle at
+most \(\delta\) have positive Haar mass independent of \(n\). On
+\(|p|\le\delta\) these rotations give \(s_i\cdot y_i\ge1-O(\delta)\)
+for every \(i\). Thus
+\(\liminf\log(P_{\st}/P_0)/(nv)\ge1-O(\delta)\).
+On this same set the reference average obeys
+\(\left|n^{-1}\sum_i s_0\cdot y_i\right|\le O(\delta)+O(1/n)\) for
+every rotation. The integral for \(P_{\al}/P_0\) on
+\(|p|>\delta\) is at most \(C n^3e^{-m_*\delta^2+nv}=o(1)\).
+Consequently \(\limsup\log(P_{\al}/P_0)/(nv)\le O(\delta)\).
+Letting \(\delta\downarrow0\) and applying Lemma~\ref{lem:bound} proves the
+second assertion of Theorem~\ref{th:critical}.
+
+\paragraph{Event rates and trace distance.}
+Cauchy--Schwarz on the eigenvalues of an \(n\)-qubit state, followed by the
+triangle inequality through \(2^{-n}\id\), gives
+\[
+ \tfrac12\left\|\bigotimes_i\rho_i-\rho_{\al}^{\otimes n}\right\|_1
+ \le\sqrt{(1+v^2)^n-1}.
+\]
+Here \(\tr(\rho_i^2)=(1+v^2)/2\). For the event itself put
+\(\alpha=(1+v)/2\). The physical columns obey
+\(\sum_iw_iw_i^*\preceq\id\). For any normalized \(T\), the sum of
+\(w_i^*TT^* w_i\) is at most one, so arithmetic--geometric mean and
+\eqref{eq:sandwich} give \(P_{\st}\le n!D_n(\alpha/n)^n\).
+For the even two-port frames above, testing \(\Omega\) gives
+\(P_{\st}\ge n!(\alpha/n)^n\). For the aligned run the same test gives
+\(P_{\al}\ge n!((1-v)/(2n))^n\), using the smaller eigenvalue of each
+tag. The upper bound also applies to \(P_{\al}\). Thus for \(v_n\to0\) both probabilities
+in these even-\(n\) constructions have exponential base \(1/(2e)\). When
+\(nv_n=O(1)\), their logarithms equal \(-n\log(2e)+O(\log n)\). The relative
+change concerns an exponentially rare event.
+
+\section{The rate at fixed polarization}\label{sec:fixed}
+For \(0\le v\le1\) let \(\alpha=(1+v)/2,\ \beta=(1-v)/2\), and define
+\begin{equation}
+ J_v(s)=\int_0^1\log\!\left(\alpha s u+\beta(1-s)(1-u)\right)\dd u,\qquad
+ L(v)=\exp\!\left(\max_{0\le s\le1}J_v(s)\right).
+ \label{eq:rate}
+\end{equation}
+The integral for positive unequal endpoints \(a=\alpha s,\ b=\beta(1-s)\)
+is \((a\log a-b\log b)/(a-b)-1\), with the continuous limiting values
+and \(\log 0=-\infty\).
+
+\begin{theorem}[Fixed polarization]\label{th:fixed}
+For every fixed spatial rank bound \(r\ge2\),
+\begin{equation}
+ \lim_{n\to\infty}\BetaP_{n,r}(v)^{1/n}=\frac{\alpha}{2L(v)} .
+ \label{eq:fixed}
+\end{equation}
+This base equals \(1\) at \(v=0\), lies strictly between \(1\) and \(e/2\)
+for \(0<v<1\), and equals \(e/2\) at \(v=1\).
+If the reference is changed to identical \emph{pure} polarizations, the
+corresponding optimal base is \(e(1+v)/4\).
+\end{theorem}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.92\linewidth]{rates.pdf}
+\caption{Panel A gives the optimal limiting ratio in the critical regime,
+including \(1.1752\) at \(nv\to1\). Panel B gives the two per-photon bases
+at fixed output rank \(r\ge2\). The pure-reference base crosses one at
+\(v=4/e-1\). The equal-purity base exceeds one throughout \(v>0\).}
+\label{fig:rates}
+\end{figure}
+
+\begin{proof}
+The column norms cancel, so use normalized spatial directions \(x_i\).
+With \(T\) the \(r\times2\) coefficient matrix of \(\Psi\), each factor
+in the product defining \(M\) is \(x_i^*T\rho_i^\at T^*x_i\).
+Put
+\[
+ M_*=\max_{X\succeq0,\ \tr X=1,\ \rank X\le2}\ \prod_i x_i^*Xx_i.
+\]
+Since \(\rho_i\preceq\alpha\id\), \(M_{\st}\le\alpha^n M_*\).
+For the reference write \(\Sigma=\operatorname{diag}(\alpha,\beta)\).
+We show \(M_{\al}\ge(2L(v))^nM_*\) by averaging a two-column factor over
+unitaries. This extends the pure-reference product-optimization argument
+of \cite{yuan,rate} to a prescribed reference spectrum.
+
+Factor a maximizer as \(X=FF^*\), \(\|F\|_F=1\), and let \(B\) be any
+\(2\times2\) matrix of Frobenius norm one with \(B\Sigma B^*\ne0\).
+Test \(T=FUB/\|FUB\|_F\) for Haar \(U\in U(2)\).
+Almost surely every factor is positive, since \(M_*>0\).
+By rotational invariance the average logarithm of the numerator of each
+factor is
+\[
+ \log(x_i^*Xx_i)+
+ \int_{\|z\|=1}\log(z^*B\Sigma B^*z)\dd z .
+\]
+The logarithm of its normalization has mean at most
+\(\log\E\|FUB\|_F^2=-\log2\). A maximizing \(T\) does at least as well
+as this average logarithm. The integrable logarithmic zeros on Haar-null
+sets do not affect the estimate.
+
+It remains to optimize the integral over \(B\). For \(\beta>0\), let
+\(a\ge b\) be the eigenvalues of \(B\Sigma B^*\), also the eigenvalues of
+\(Y^*Y\) for \(Y=B\Sigma^{1/2}\). Then
+\(1=\tr(\Sigma^{-1}Y^*Y)\ge a/\alpha+b/\beta\), by pairing the larger
+eigenvalue with the smaller inverse weight. A diagonal \(B\), with entries
+\(\sqrt{s},\sqrt{1-s}\), reaches equality for any appropriately ordered
+pair on the boundary. Rescaling any interior pair improves the logarithm.
+The squared first coordinate of a Haar unit qubit is uniform on \([0,1]\).
+The optimized integral therefore equals \(\max_s J_v(s)\). For
+\(\beta=0\) the sole nonzero eigenvalue is at most \(\alpha\), and this
+conclusion follows directly. With \eqref{eq:sandwich} we obtain the
+finite bound \(P_{\st}/P_{\al}\le D_n(\alpha/(2L(v)))^n\).
+
+For sharpness take a sequence of spatial directions in \(\C^2\) whose
+empirical projectors converge weakly to Haar probability and use the
+conjugate nominal tags. The test \(\Omega\) gives
+\(M_{\st}\ge(\alpha/2)^n\).
+For the reference maximizers \(T_n\), pass to a converging subsequence.
+For each \(\varepsilon>0\), the truncated logarithms
+\(\log(x^*T_n\Sigma T_n^*x+\varepsilon)\) converge uniformly to the
+continuous function at the limiting \(T\). Weak convergence, followed by
+\(\varepsilon\downarrow0\), gives
+\(\limsup n^{-1}\log M_{\al}\le\max_s J_v(s)\).
+This argument applies to every subsequence realizing the limsup. Since
+\(D_n\) is polynomial for fixed \(r\), \eqref{eq:sandwich} yields the
+matching lower bound. The same two-dimensional construction is allowed
+for all \(r\ge2\).
+
+Jensen gives \(L(0)=1/4\), attained at \(s=1/2\), and direct integration
+gives \(L(1)=1/e\). For \(0<v<1\), Jensen gives
+\(e^{J_v(s)}\le(\alpha s+\beta(1-s))/2<\alpha/2\) for \(s<1\),
+and \(e^{J_v(1)}=\alpha/e\). The latter endpoint can be improved by
+taking \(s<1\) close enough to one because \(J'_v(s)\to-\infty\) as
+\(s\uparrow1\), from the integral near \(u=0\). This gives the stated strict
+bounds. Finally, for a common pure reference use the same denominator proof
+with \(\Sigma=\operatorname{diag}(1,0)\) and \(L=1/e\), retaining
+\(\alpha^n\) in the numerator. The same sharpness construction applies.
+\end{proof}
+
+\section{A finite interferometer for every positive polarization}
+The following certificate uses exactly the six spatial directions of
+Section~\ref{sec:achieve}. Let \((m_x,m_y,m_z)\) count pairs, one spinor
+of each sign in every pair.
+
+\begin{proposition}\label{prop:finite}
+The two-output frame with \((m_x,m_y,m_z)=(2,2,3)\) and conjugate
+nominal tags satisfies \(P_{\st}>P_{\al}\) for every \(0<v\le1\).
+\end{proposition}
+\begin{proof}
+For the six settings \(j\), take
+\(\widehat A_j=(\id+s^{\rm sp}_j\cdot\boldsymbol\sigma)
+ \otimes(\id+v\,s_j\cdot\boldsymbol\sigma)\), where \(s^{\rm sp}_j\) is
+the spatial Bloch direction. For the common reference replace every
+\(s_j\) by \(e_z\). The physical factors in \eqref{eq:integral} are
+\(\widehat A_j/(2n)\). For the setting multiplicities
+\(\mathbf k=(2,2,2,2,3,3)\), the standard complex Gaussian moment gives
+\begin{equation}
+ (2n)^nP=
+ \left(\prod_j k_j!\right)[t^{\mathbf k}]
+ \det\!\left(\id_4-\sum_j t_j\widehat A_j\right)^{-1}.
+ \label{eq:exact}
+\end{equation}
+Indeed integration of \(\exp(z^*Cz)\) gives \(1/\det(\id-C)\) near zero.
+Differentiating gives the moments on the right. Separating Gaussian radius
+and direction gives \(n!D_n\) times the Haar integral in \eqref{eq:integral}.
+
+Subtracting the two coefficients gives
+\[
+ (28)^{14}(P_{\st}-P_{\al})
+ =37\,748\,736\,v^2\sum_{j=0}^{12}a_jv^j ,
+\]
+with integer coefficients given by
+\[
+\begin{array}{c|rrrrrrr}
+j&0&1&2&3&4&5&6\\ \hline
+a_j&156485&3619980&1161160&8636544&3526831&7277904&2156822\\[2pt]
+j&7&8&9&10&11&12&\\ \hline
+a_j&2647440&338889&321972&33882&0&1611&
+\end{array}
+\]
+All coefficients are nonnegative and \(a_0>0\), giving the claim.
+\end{proof}
+
+\paragraph{Identical pair tests and a different collective probability.}
+Keep the same 14 spatial columns and, in a second preparation, reverse
+each nominal Bloch vector individually. Write \(P_+(v)\) and \(P_-(v)\)
+for the original and reversed probabilities. For independent single
+photons at a balanced beam splitter the coincidence probability is
+\((1-\tr(\rho_i\rho_j))/2\), from the antisymmetric projector on the
+two internal states. Reversal preserves every scalar product
+\(s_i\cdot s_j\), hence all \(\binom{14}{2}=91\) pairwise interference
+visibilities agree between the two preparations. Multilinearity gives
+\(P_-(v)=P_+(-v)\) under polynomial extension, and
+\(P_{\al}(-v)=P_{\al}(v)\) by a common unitary rotation. The odd powers
+in the certificate therefore give
+\[
+ 28^{14}\big(P_+(v)-P_-(v)\big)=
+ 2(37\,748\,736)\,v^2\!\!\sum_{\substack{1\le j\le 11\\ j\ {\rm odd}}}a_jv^j>0
+ \quad(0<v\le1).
+\]
+At \(v=1/2\), the two exact probabilities, in that order, are
+\[
+ \frac{656070096069}{1422336873671426048},\qquad
+ \frac{193308271173}{1422336873671426048}.
+\]
+The ratio is \(24298892447/7159565599\simeq3.393906\).
+The common-axis ratio for this circuit appears in Table~\ref{tab:finite}.
+The insufficiency of pairwise data for multiphoton scattering has also
+been demonstrated experimentally with three photons \cite{menssen}.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{cccrrr}
+\toprule
+\(n\)&\((m_x,m_y,m_z)\)&\(v\)&\(P_{\st}\)&\(P_{\al}\)&Ratio\\
+\midrule
+6  & \((1,1,1)\)&\(1/2\)&\(1.1127\times10^{-2}\)&\(1.2185\times10^{-2}\)&0.913149\\
+12 & \((2,2,2)\)&\(1/6\)&\(1.8743\times10^{-6}\)&\(1.8436\times10^{-6}\)&1.016696\\
+12 & \((2,2,2)\)&\(1/2\)&\(5.7288\times10^{-6}\)&\(4.0734\times10^{-6}\)&1.406392\\
+14 & \((2,2,3)\)&\(1/2\)&\(4.6126\times10^{-7}\)&\(2.6218\times10^{-7}\)&1.759311\\
+\bottomrule
+\end{tabular}
+\caption{Probabilities per ideal input preparation. The exact ratios in the last
+two rows are \(80716641/57392704\) and \(24298892447/13811592285\).}
+\label{tab:finite}
+\end{table}
+
+The accompanying \texttt{verify.py} evaluates \eqref{eq:exact} with exact
+Gaussian integers. The difference has degree at most 14 by multilinearity.
+The script verifies the entire polynomial first at 15 integer points by
+coefficient extraction and independently at \(v=k/14\) for \(0\le k\le14\)
+by subset inclusion--exclusion. The latter calculation uses
+\(n!\prod_i b_i=\sum_{S\subseteq[n]}(-1)^{n-|S|}(\sum_{i\in S}b_i)^n\)
+with \(b_i=z^*A_i z\). The Gaussian \(n\)-th moment of a single quadratic
+form divided by \(n!\) is the complete homogeneous polynomial of degree \(n\)
+in its eigenvalues. The six-photon entries are also checked by an explicit
+permutation sum. The pure six- and twelve-photon ratios
+reproduce the values reported in \cite{rate}. Absolute event rates assume one
+photon in every designated input and ideal detection.
+
+\paragraph{Manuscript status.}
+This AI-generated research draft includes analytic proofs and replayable
+finite calculations. External specialist review and independent priority
+assessment are pending.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{shch} V. S. Shchesnovich,
+Partial indistinguishability theory for multiphoton experiments in multiport
+devices, \emph{Phys. Rev. A} \textbf{91}, 013844 (2015).
+\href{https://doi.org/10.1103/PhysRevA.91.013844}{doi:10.1103/PhysRevA.91.013844}.
+\bibitem{seron} B. Seron, L. Novo and N. J. Cerf,
+Boson bunching is not maximized by indistinguishable particles,
+\emph{Nat. Photonics} \textbf{17}, 702--709 (2023).
+\href{https://doi.org/10.1038/s41566-023-01213-0}{doi:10.1038/s41566-023-01213-0}.
+\bibitem{pioge} L. Pioge, B. Seron, L. Novo and N. J. Cerf,
+Anomalous bunching of nearly indistinguishable bosons (2023).
+\href{https://arxiv.org/abs/2308.12226}{arXiv:2308.12226}.
+\bibitem{unified} L. Pioge, L. Novo and N. J. Cerf,
+A unified framework for anomalous boson bunching (2026).
+\href{https://arxiv.org/abs/2607.19499}{arXiv:2607.19499}.
+\bibitem{rate} Anonymous, Sharp exponential rates for permanent-on-top and
+anomalous boson bunching at fixed rank, unrefereed research manuscript,
+v0.1.0-candidate (26 November 2026), Corollary 6.1 and Sec.~7.
+\href{https://doi.org/10.5281/zenodo.24550760}{doi:10.5281/zenodo.24550760}.
+\bibitem{yuan} C. Yuan and P. A. Parrilo, Maximizing products of linear
+forms, and the permanent of positive semidefinite matrices,
+\emph{Math. Program.} \textbf{193}, 499--510 (2022).
+\href{https://doi.org/10.1007/s10107-021-01616-3}{doi:10.1007/s10107-021-01616-3}.
+\bibitem{menssen} A. J. Menssen, A. E. Jones, B. J. Metcalf, M. C. Tichy,
+S. Barz, W. S. Kolthammer and I. A. Walmsley, Distinguishability and
+many-particle interference, \emph{Phys. Rev. Lett.} \textbf{118}, 153603 (2017).
+\href{https://doi.org/10.1103/PhysRevLett.118.153603}{doi:10.1103/PhysRevLett.118.153603}.
+\end{thebibliography}
+\end{document}
